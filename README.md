@@ -6,29 +6,29 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/amazon-product-scraper"><img src="https://img.shields.io/npm/v/amazon-product-scraper?color=cb3837" alt="npm"></a>
+  <a href="https://www.npmjs.com/package/amazon-data-scraper"><img src="https://img.shields.io/npm/v/amazon-data-scraper?color=cb3837" alt="npm"></a>
   <a href="https://github.com/ProxyHatCom/amazon-scraper/actions/workflows/ci.yml"><img src="https://github.com/ProxyHatCom/amazon-scraper/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/npm/l/amazon-product-scraper" alt="MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/npm/l/amazon-data-scraper" alt="MIT"></a>
 </p>
 
 Amazon's Product Advertising API is open only to affiliates with sales, and plain HTTP clients get a captcha or an error page. This tool opens Amazon in a real, headed Chrome ([Patchright](https://github.com/Kaliiiiiiiiii-Vinyzu/patchright)), loads only the HTML of each page (no images, scripts or styles), and gives you clean JSON. It runs on the same engine as [google-serp-api](https://github.com/ProxyHatCom/google-serp-api).
 
-The npm package is called **`amazon-product-scraper`** (the name `amazon-scraper` was taken).
+The npm package is called **`amazon-data-scraper`** (the name `amazon-scraper` was taken on npm).
 
 ## Quick start
 
 You need Node 20+ and Google Chrome (or run `npx patchright install chrome`). On a server without a screen install Xvfb (`apt install xvfb`).
 
 ```bash
-npx amazon-product-scraper "wireless earbuds" --limit 10          # search
-npx amazon-product-scraper B0D1XD1ZV3 --country de --json         # one product, by ASIN or link
+npx amazon-data-scraper "wireless earbuds" --limit 10          # search
+npx amazon-data-scraper B0D1XD1ZV3 --country de --json         # one product, by ASIN or link
 ```
 
 A search of one page takes 5–15 s: Chrome starts and Amazon answers (longer when Amazon refuses an IP or two first). Add `--details` to open every product's page as well (about 3 s more per product), and `--json` or `--csv products.csv` to keep the data:
 
 ```bash
-npx amazon-product-scraper "mechanical keyboard" --country gb --limit 30 --details --json > keyboards.json
-npx amazon-product-scraper "usb c cable" --limit 60 --no-sponsored --csv cables.csv
+npx amazon-data-scraper "mechanical keyboard" --country gb --limit 30 --details --json > keyboards.json
+npx amazon-data-scraper "usb c cable" --limit 60 --no-sponsored --csv cables.csv
 ```
 
 Amazon shows a captcha to most datacenter IPs, so from a VPS or cloud server you need residential IPs. Any HTTP proxy works (`PROXY_URL`); with [ProxyHat](https://proxyhat.com/?ref=amazon-scraper) you get residential IPs in 150+ countries, and the tool switches to a fresh IP when Amazon refuses one:
@@ -118,11 +118,11 @@ Every field is described in [`src/types.ts`](src/types.ts). Fields Amazon does n
 ## Node library
 
 ```bash
-npm install amazon-product-scraper
+npm install amazon-data-scraper
 ```
 
 ```ts
-import { searchProducts, getProduct, closeBrowsers } from "amazon-product-scraper";
+import { searchProducts, getProduct, closeBrowsers } from "amazon-data-scraper";
 
 const result = await searchProducts("wireless earbuds", { country: "us", limit: 10, details: 3 });
 for (const p of result.products) console.log(p.asin, p.title, p.price?.value, p.details?.seller);

@@ -6,11 +6,11 @@ import { closeBrowsers, getProduct, searchProducts } from "./scrape.js";
 import type { Product, ProductPage, ProductResult, SearchResult } from "./types.js";
 import { VERSION } from "./version.js";
 
-const HELP = `amazon-product-scraper ${VERSION} — Amazon search results and product pages as JSON, from a real Chrome.
+const HELP = `amazon-data-scraper ${VERSION} — Amazon search results and product pages as JSON, from a real Chrome.
 
 Usage:
-  amazon-product-scraper "<query>" [options]         search
-  amazon-product-scraper <ASIN or product link>      one product page
+  amazon-data-scraper "<query>" [options]         search
+  amazon-data-scraper <ASIN or product link>      one product page
 
 Options:
   --country <cc>   marketplace and country of the exit IP: us, gb, de, fr, it,
@@ -25,9 +25,9 @@ Options:
   -h, --help       this help
 
 Examples:
-  amazon-product-scraper "wireless earbuds" --limit 10
-  amazon-product-scraper "mechanical keyboard" --country gb --limit 5 --details --json > keyboards.json
-  amazon-product-scraper B0D1XD1ZV3 --country de --json
+  amazon-data-scraper "wireless earbuds" --limit 10
+  amazon-data-scraper "mechanical keyboard" --country gb --limit 5 --details --json > keyboards.json
+  amazon-data-scraper B0D1XD1ZV3 --country de --json
 
 Proxy (needed in practice: Amazon shows a captcha to most datacenter IPs):
   PROXYHAT_USERNAME + PROXYHAT_PASSWORD   or   PROXYHAT_API_KEY

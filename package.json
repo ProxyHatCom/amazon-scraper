@@ -1,10 +1,10 @@
 {
-  "name": "amazon-product-scraper",
+  "name": "amazon-data-scraper",
   "version": "0.1.0",
   "description": "Amazon scraper: search results and product pages as JSON — title, price, list price, rating, ratings count, badges, seller, specs, images, variations and the reviews Amazon prints on the page. CLI and Node library, real Chrome over residential IPs. By ProxyHat.",
   "keywords": [
     "amazon-scraper",
-    "amazon-product-scraper",
+    "amazon-data-scraper",
     "amazon",
     "amazon-search",
     "amazon-reviews",
@@ -34,7 +34,7 @@
     }
   },
   "bin": {
-    "amazon-product-scraper": "dist/cli.js",
+    "amazon-data-scraper": "dist/cli.js",
     "amazon-scraper": "dist/cli.js"
   },
   "files": [

@@ -1,6 +1,6 @@
 name: Release
 
-# On a published GitHub Release (tag vX.Y.Z): publishes `amazon-product-scraper` to npm
+# On a published GitHub Release (tag vX.Y.Z): publishes `amazon-data-scraper` to npm
 # with provenance (org secret NPM_TOKEN). package.json and the tag must carry the same version.
 on:
   release:
@@ -35,7 +35,7 @@ jobs:
         # A re-run must not try to publish the same version again.
         run: |
           v=$(node -p "require('./package.json').version")
-          if npm view "amazon-product-scraper@$v" version >/dev/null 2>&1; then echo "$v is already on npm"; exit 0; fi
+          if npm view "amazon-data-scraper@$v" version >/dev/null 2>&1; then echo "$v is already on npm"; exit 0; fi
           npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
