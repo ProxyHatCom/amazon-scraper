@@ -1,0 +1,63 @@
+{
+  "name": "amazon-product-scraper",
+  "version": "0.1.0",
+  "description": "Amazon scraper: search results and product pages as JSON — title, price, list price, rating, ratings count, badges, seller, specs, images, variations and the reviews Amazon prints on the page. CLI and Node library, real Chrome over residential IPs. By ProxyHat.",
+  "keywords": [
+    "amazon-scraper",
+    "amazon-product-scraper",
+    "amazon",
+    "amazon-search",
+    "amazon-reviews",
+    "asin",
+    "price-monitoring",
+    "product-scraper",
+    "ecommerce",
+    "web-scraping",
+    "residential-proxy",
+    "patchright"
+  ],
+  "homepage": "https://github.com/ProxyHatCom/amazon-scraper",
+  "bugs": "https://github.com/ProxyHatCom/amazon-scraper/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ProxyHatCom/amazon-scraper.git"
+  },
+  "license": "MIT",
+  "author": "ProxyHat (https://proxyhat.com)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "amazon-product-scraper": "dist/cli.js",
+    "amazon-scraper": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "google-serp-api": "^0.2.1",
+    "linkedom": "^0.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
