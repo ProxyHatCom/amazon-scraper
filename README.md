@@ -31,7 +31,7 @@ npx amazon-data-scraper "mechanical keyboard" --country gb --limit 30 --details 
 npx amazon-data-scraper "usb c cable" --limit 60 --no-sponsored --csv cables.csv
 ```
 
-Amazon shows a captcha to most datacenter IPs, so from a VPS or cloud server you need residential IPs. Any HTTP proxy works (`PROXY_URL`); with [ProxyHat](https://proxyhat.com/?ref=amazon-scraper) you get residential IPs in 150+ countries, and the tool switches to a fresh IP when Amazon refuses one:
+Amazon shows a captcha to most datacenter IPs, so from a VPS or cloud server you need residential IPs. Any HTTP proxy works (`PROXY_URL`); with [ProxyHat](https://proxyhat.com/?utm_source=github&utm_medium=referral&utm_campaign=amazon-scraper) you get residential IPs in 150+ countries, and the tool switches to a fresh IP when Amazon refuses one:
 
 ```bash
 export PROXYHAT_API_KEY=...            # or PROXYHAT_USERNAME + PROXYHAT_PASSWORD
@@ -156,8 +156,8 @@ Options: `country`, `limit`, `details` (`true` for every product, or a number fo
 
 ## Running at scale
 
-One IP is enough for a search or a few dozen product pages. Price monitoring across many ASINs, or the same products on several marketplaces every day, needs a pool of residential IPs that rotate and can be placed in the country whose prices you track. That is what [ProxyHat](https://proxyhat.com/?ref=amazon-scraper) sells: residential proxies in 150+ countries, paid per GB. Set `PROXYHAT_API_KEY` and the tool handles the exits and country targeting itself.
+One IP is enough for a search or a few dozen product pages. Price monitoring across many ASINs, or the same products on several marketplaces every day, needs a pool of residential IPs that rotate and can be placed in the country whose prices you track. That is what [ProxyHat](https://proxyhat.com/?utm_source=github&utm_medium=referral&utm_campaign=amazon-scraper) sells: residential proxies in 150+ countries, paid per GB. Set `PROXYHAT_API_KEY` and the tool handles the exits and country targeting itself.
 
 ## License
 
-MIT © [ProxyHat](https://proxyhat.com/?ref=amazon-scraper). Not affiliated with Amazon.
+MIT © [ProxyHat](https://proxyhat.com/?utm_source=github&utm_medium=referral&utm_campaign=amazon-scraper). Not affiliated with Amazon.
